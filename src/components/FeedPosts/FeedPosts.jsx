@@ -54,7 +54,6 @@ function FeedPosts({ token } = {}) {
           return tb - ta;
         });
 
-        // 저장 목록 불러오기
         let saved = [];
         try {
           saved = await listSaved({ token });
@@ -87,7 +86,6 @@ function FeedPosts({ token } = {}) {
   );
 
   const toggleSave = async (postId, next) => {
-    // optimistic
     setSavedSet((prev) => {
       const clone = new Set(prev);
       if (next) clone.add(postId);
@@ -99,7 +97,6 @@ function FeedPosts({ token } = {}) {
       if (next) await savePost(postId, { token });
       else await unsavePost(postId, { token });
     } catch (e) {
-      // rollback
       setSavedSet((prev) => {
         const clone = new Set(prev);
         if (next) clone.delete(postId);
@@ -114,7 +111,7 @@ function FeedPosts({ token } = {}) {
     return (
       <div className="feedposts-container">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="feedpost-container">
+          <div key={i} className="feedposts-container">
             <div className="skeleton-card">
               <div className="skeleton-header">
                 <div className="skeleton-avatar shimmer" />
@@ -154,7 +151,7 @@ function FeedPosts({ token } = {}) {
           key={p.postId}
           img={toImageUrl(p.image || "")}
           username={p.userId || "unknown"}
-          avatar={`${API_BASE}/avatars/${p.userId || "default"}.png`}
+          avatar={`/avatars/${p.userId || "default"}.png`}
           content={p.content}
           createdAt={p.createdAt}
           initialLikes={p.likes}

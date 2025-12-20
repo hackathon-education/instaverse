@@ -8,7 +8,6 @@ function AuthForm() {
   const [isLogin, setIsLogin] = useState(true);
   const [successMessage, setSuccessMessage] = useState("");
 
-  // 회원가입 성공 메시지 확인
   useEffect(() => {
     const signupSuccess = localStorage.getItem("signupSuccess");
     if (signupSuccess) {

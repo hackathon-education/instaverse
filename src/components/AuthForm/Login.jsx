@@ -13,7 +13,6 @@ function Login() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // 회원가입에서 온 성공 메시지 처리
   useEffect(() => {
     if (location.state?.message) {
       setSuccessMessage(location.state.message);

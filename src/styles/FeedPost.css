@@ -1,20 +1,43 @@
 .feedpost-container {
   max-width: 640px;       /* container.sm 느낌 */
   width: 100%;
-  padding: 0 8px;         /* px={2} */
+  padding: 12px 12px;     /* 카드 안쪽 여백 (기존 0 8px은 너무 얇음) */
   margin: 0 auto 24px;
+
+  border: 1px solid #e5e7eb;   /* ✅ 테두리 추가 */
+  border-radius: 12px;         /* ✅ 카드 라운드 */
+  background: #fff;            /* ✅ 배경 */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06); /* ✅ 살짝 그림자 */
+}
+
+/* 헤더(아바타/유저정보) */
+.feedpost-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ✅ 실제 아바타 크기 조정 (지금 문제 원인) */
+.feedpost-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 /* 이미지 카드 */
 .feedpost-image-wrap {
   overflow: hidden;
-  border-radius: 4px;
-  margin: 8px 0;          /* my={2} */
+  border-radius: 10px;  /* 카드랑 어울리게 조금 더 둥글게 */
+  margin: 10px 0;       /* my={2} */
 }
 
+/* ✅ 이미지가 300px로 제한되어 있어서 카드 폭을 다 안 채움
+   카드형 피드라면 보통 100% 채우는 게 자연스러움 */
 .feedpost-image {
   width: 100%;
-  max-width: 300px;       /* 원 코드: w={'300px'} */
+  max-width: 100%;
   display: block;
 }
 
@@ -33,10 +56,11 @@
 }
 
 .skeleton-avatar {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: #e6e6e6;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .skeleton-lines {
@@ -55,7 +79,7 @@
 .skeleton-image {
   width: 100%;
   height: 500px;
-  border-radius: 4px;
+  border-radius: 10px;
   background: #e6e6e6;
 }
 
@@ -82,3 +106,54 @@
     transform: translateX(100%);
   }
 }
+
+.feedpost-actions {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+}
+
+/* 저장 버튼 */
+.save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 12px;
+  border-radius: 999px; /* pill 버튼 */
+
+  font-size: 14px;
+  font-weight: 500;
+
+  background: #f3f4f6;        /* 연한 회색 */
+  color: #374151;
+
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #e5e7eb;
+}
+
+/* 저장됨 상태 */
+.save-btn.on {
+  background: #111827;  /* 거의 블랙 */
+  color: #ffffff;
+}
+
+.save-btn.on:hover {
+  background: #000000;
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 아이콘 크기 */
+.save-icon {
+  font-size: 16px;
+}
+

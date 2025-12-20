@@ -64,7 +64,7 @@ function SideBar() {
         />
       ),
       text: "Profile",
-      link: "/Aditya",
+      link: "/Frontend",
     },
   ];
 

@@ -12,7 +12,6 @@ function ProfilePost({ img }) {
   const openModal = () => setIsOpen(true);
   const closeModal = () => setIsOpen(false);
 
-  // 배경 스크롤 잠금 + ESC로 닫기
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -31,7 +30,6 @@ function ProfilePost({ img }) {
 
   return (
     <>
-      {/* 포스트 썸네일 */}
       <div className="profile-post" onClick={openModal}>
         <img src={img} alt="Post" className="profile-post-img" />
         <div className="profile-post-overlay">
@@ -48,7 +46,6 @@ function ProfilePost({ img }) {
         </div>
       </div>
 
-      {/* 모달 */}
       {isOpen && (
         <div
           className="modal-backdrop"
@@ -58,28 +55,26 @@ function ProfilePost({ img }) {
         >
           <div
             className="modal-content"
-            onClick={(e) => e.stopPropagation()} // 내부 클릭 시 닫히지 않도록
+            onClick={(e) => e.stopPropagation()}
           >
             <button className="modal-close" onClick={closeModal} aria-label="Close">
               ✕
             </button>
 
             <div className="modal-body">
-              {/* 좌측 이미지 */}
               <div className="modal-img-wrap">
                 <img src={img} alt="Post detail" />
               </div>
 
-              {/* 우측 댓글/정보 */}
               <div className="modal-info">
                 <div className="modal-header">
                   <div className="modal-user">
                     <img
                       src="/profilepic.png"
-                      alt="Aditya"
+                      alt="Frontend"
                       className="modal-avatar"
                     />
-                    <span className="modal-username">Aditya</span>
+                    <span className="modal-username">Frontend</span>
                   </div>
                   <button className="delete-btn" aria-label="Delete post">
                     <MdDelete size={20} />
@@ -91,25 +86,25 @@ function ProfilePost({ img }) {
                 <div className="modal-comments">
                   <Comment
                     createdAt="1d ago"
-                    username="user1"
+                    username="Backend"
                     profilePic="/profilepic.png"
                     text="Dummy images"
                   />
                   <Comment
                     createdAt="16d ago"
-                    username="user31"
+                    username="Project Manager"
                     profilePic="/profilepic.png"
                     text="Dummy images"
                   />
                   <Comment
                     createdAt="12d ago"
-                    username="user31"
+                    username="Designer"
                     profilePic="/img2.png"
                     text="Dummy images"
                   />
                   <Comment
                     createdAt="11d ago"
-                    username="user12"
+                    username="Frontend"
                     profilePic="/img1.png"
                     text="Dummy images"
                   />

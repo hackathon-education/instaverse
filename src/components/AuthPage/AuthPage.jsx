@@ -17,9 +17,6 @@ function AuthPage() {
                 <AuthForm />
               </div>
             </div>
-
-            {/* 필요 시 하단 안내 박스 사용 */}
-            {/* <div className="auth-bottom-box">...</div> */}
           </div>
         </div>
       </div>

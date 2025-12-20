@@ -6,10 +6,10 @@ function SuggestionHeader() {
   return (
     <div className="suggestion-header">
       {/* 아바타 */}
-      <img src="/profilepic.png" alt="Aditya" className="suggestion-avatar" />
+      <img src="/profilepic.png" alt="Frontend" className="suggestion-avatar" />
 
       {/* 유저명 */}
-      <span className="suggestion-username">Aditya</span>
+      <span className="suggestion-username">Frontend</span>
 
       {/* 로그아웃 링크 */}
       <div className="suggestion-logout">

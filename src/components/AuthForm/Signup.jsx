@@ -10,7 +10,7 @@ const Signup = ({ onSignupSuccess }) => {
     confirmPassword: "",
   });
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(""); // 선택: 성공 안내
+  const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [passwordValidation, setPasswordValidation] = useState({
     length: false,
@@ -21,7 +21,6 @@ const Signup = ({ onSignupSuccess }) => {
   const [passwordMatch, setPasswordMatch] = useState(null);
   const navigate = useNavigate();
 
-  // 비밀번호 유효성 검사
   useEffect(() => {
     const password = inputs.password || "";
     setPasswordValidation({
@@ -32,7 +31,6 @@ const Signup = ({ onSignupSuccess }) => {
     });
   }, [inputs.password]);
 
-  // 비밀번호 확인
   useEffect(() => {
     if (!inputs.confirmPassword) setPasswordMatch(null);
     else setPasswordMatch(inputs.password === inputs.confirmPassword);
@@ -81,7 +79,6 @@ const Signup = ({ onSignupSuccess }) => {
         if (onSignupSuccess) {
           onSignupSuccess(msg);
         } else {
-          // 라우트가 /login 이 없다면 /auth 로 보내는 게 안전
           navigate("/auth", { state: { message: msg } });
         }
         setSuccess(msg);

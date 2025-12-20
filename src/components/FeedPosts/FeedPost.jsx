@@ -11,7 +11,7 @@ export default function FeedPost({
   initialLikes,
   commentCount,
   isSaved = false,
-  onToggleSave, // (nextBool) => void
+  onToggleSave,
 }) {
   const [saved, setSaved] = useState(isSaved);
   const [busy, setBusy] = useState(false);
@@ -19,12 +19,12 @@ export default function FeedPost({
   const handleClickSave = async () => {
     if (!onToggleSave || busy) return;
     const next = !saved;
-    setSaved(next);       // UI 즉시 반영
+    setSaved(next);
     setBusy(true);
     try {
       await onToggleSave(next);
     } catch {
-      setSaved(!next);    // 실패 시 되돌림 (여기선 부모에서 이미 처리해서 보통 안옴)
+      setSaved(!next);
     } finally {
       setBusy(false);
     }
@@ -48,16 +48,14 @@ export default function FeedPost({
 
       <div className="feedpost-actions">
         <button
-          className={`heart-btn ${saved ? "on" : ""}`}
+          className={`save-btn ${saved ? "on" : ""}`}
           onClick={handleClickSave}
           disabled={busy}
           title={saved ? "저장 해제" : "저장"}
         >
-          {saved ? <BsSuitHeartFill /> : <BsSuitHeart />}
+          <BsBookmark className="save-icon" />
+          <span>{saved ? "저장됨" : "저장"}</span>
         </button>
-
-        {/* (옵션) 저장됨 표시 */}
-        {saved && <span className="saved-chip"><BsBookmark /> Saved</span>}
       </div>
 
       <div className="feedpost-content">

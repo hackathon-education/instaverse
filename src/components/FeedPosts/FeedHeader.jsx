@@ -1,4 +1,3 @@
-// src/components/FeedPosts/FeedHeader.jsx
 import React from "react";
 import "../../styles/FeedHeader.css";
 
