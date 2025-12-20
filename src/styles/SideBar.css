@@ -16,9 +16,23 @@
   height: 100%;
 }
 
-.sidebar-logo {
+.sidebar-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  background: #ffffff;
+}
+
+.sidebar-logo-img {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
   display: block;
-  cursor: pointer;
 }
 
 .sidebar-menu {

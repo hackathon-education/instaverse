@@ -1,0 +1,209 @@
+.saved-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 12px 60px;
+}
+
+.saved-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #111827;
+}
+
+.saved-subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* 인스타 느낌: 카드 그리드 */
+.saved-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .saved-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .saved-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+.saved-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.saved-card:hover {
+  transform: translateY(-2px);
+  border-color: #d1d5db;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+}
+
+/* 썸네일 영역 */
+.saved-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f3f4f6;
+}
+
+.saved-thumb.placeholder {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), transparent 40%),
+    linear-gradient(135deg, rgba(17,24,39,0.08), rgba(17,24,39,0.02));
+}
+
+.saved-thumb-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(17,24,39,0.9);
+  color: #fff;
+}
+
+/* 카드 내부 */
+.saved-info {
+  padding: 12px 12px 14px;
+}
+
+.saved-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saved-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.saved-user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.saved-username {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-date {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.saved-foot {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.saved-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #111827;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.saved-id {
+  font-size: 12px;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+/* empty / error */
+.saved-error {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fecdd3;
+}
+
+.saved-empty {
+  margin-top: 28px;
+  padding: 26px 18px;
+  border: 1px dashed #d1d5db;
+  border-radius: 16px;
+  background: #fafafa;
+  text-align: center;
+}
+
+.saved-empty-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.saved-empty-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.saved-empty-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* skeleton */
+.skeleton .saved-thumb {
+  background: #e5e7eb;
+}
+.skeleton .saved-line {
+  height: 12px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  margin-top: 10px;
+}
+.skeleton .saved-line.short {
+  width: 60%;
+}
+
+/* shimmer */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}

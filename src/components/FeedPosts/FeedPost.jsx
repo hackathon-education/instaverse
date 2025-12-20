@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { BsSuitHeart, BsSuitHeartFill, BsBookmark } from "react-icons/bs";
+import { BsBookmark } from "react-icons/bs";
 import "../../styles/FeedPost.css";
 
 export default function FeedPost({

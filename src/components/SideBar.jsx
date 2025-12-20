@@ -73,7 +73,9 @@ function SideBar() {
       <div className="sidebar-inner">
         {/* 로고 */}
         <Link to="/" className="sidebar-logo">
-          <InstagramLogo />
+          <div className="sidebar-logo-box">
+            <img src="/logo.png" alt="Logo" className="sidebar-logo-img" />
+          </div>
         </Link>
 
         {/* 메뉴 */}
