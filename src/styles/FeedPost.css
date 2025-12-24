@@ -1,5 +1,5 @@
 .feedpost-container {
-  max-width: 640px;       /* container.sm 느낌 */
+  max-width: 100%;       /* container.sm 느낌 */
   width: 100%;
   padding: 12px 12px;     /* 카드 안쪽 여백 (기존 0 8px은 너무 얇음) */
   margin: 0 auto 24px;
