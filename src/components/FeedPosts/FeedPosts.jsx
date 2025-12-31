@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import FeedPost from "./FeedPost";
 import "../../styles/FeedPosts.css";
 import { API_BASE } from "../../api/http";
-import { listSaved, savePost, unsavePost } from "../../api/saved";
 
 const toImageUrl = (path) => {
   if (!path) return "";
@@ -11,7 +10,6 @@ const toImageUrl = (path) => {
 
 function FeedPosts({ token } = {}) {
   const [posts, setPosts] = useState([]);
-  const [savedSet, setSavedSet] = useState(new Set());
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState(null);
 
@@ -21,12 +19,15 @@ function FeedPosts({ token } = {}) {
     async function load() {
       setLoading(true);
       setErr(null);
+
       try {
         const url = `${API_BASE}/api/v1/posts`;
         const res = await fetch(url, {
           headers: { Accept: "application/json" },
-          credentials: token ? "omit" : "include",
+          // week0: 인증/세션 처리 없이 기본 호출만 유지
+          credentials: "include",
         });
+
         if (!res.ok) {
           const text = await res.text();
           throw new Error(`HTTP ${res.status} ${res.statusText} - ${text}`);
@@ -54,18 +55,7 @@ function FeedPosts({ token } = {}) {
           return tb - ta;
         });
 
-        let saved = [];
-        try {
-          saved = await listSaved({ token });
-        } catch (e) {
-          console.warn("[FeedPosts] listSaved failed:", e);
-        }
-        const set = new Set(saved?.map((s) => s.postId));
-
-        if (!cancelled) {
-          setPosts(normalized);
-          setSavedSet(set);
-        }
+        if (!cancelled) setPosts(normalized);
       } catch (e) {
         console.error("[FeedPosts] load error:", e);
         if (!cancelled) setErr(e.message || "Failed to fetch posts");
@@ -79,33 +69,6 @@ function FeedPosts({ token } = {}) {
       cancelled = true;
     };
   }, [token]);
-
-  const postsWithSaved = useMemo(
-    () => posts.map((p) => ({ ...p, isSaved: savedSet.has(p.postId) })),
-    [posts, savedSet]
-  );
-
-  const toggleSave = async (postId, next) => {
-    setSavedSet((prev) => {
-      const clone = new Set(prev);
-      if (next) clone.add(postId);
-      else clone.delete(postId);
-      return clone;
-    });
-
-    try {
-      if (next) await savePost(postId, { token });
-      else await unsavePost(postId, { token });
-    } catch (e) {
-      setSavedSet((prev) => {
-        const clone = new Set(prev);
-        if (next) clone.delete(postId);
-        else clone.add(postId);
-        return clone;
-      });
-      alert(`저장 상태 변경에 실패했어요. (${e.message})`);
-    }
-  };
 
   if (loading) {
     return (
@@ -136,7 +99,7 @@ function FeedPosts({ token } = {}) {
     );
   }
 
-  if (!postsWithSaved.length) {
+  if (!posts.length) {
     return (
       <div className="feedposts-container">
         <div className="feed-empty">아직 게시물이 없어요.</div>
@@ -146,7 +109,7 @@ function FeedPosts({ token } = {}) {
 
   return (
     <div className="feedposts-container">
-      {postsWithSaved.map((p) => (
+      {posts.map((p) => (
         <FeedPost
           key={p.postId}
           img={toImageUrl(p.image || "")}
@@ -156,8 +119,7 @@ function FeedPosts({ token } = {}) {
           createdAt={p.createdAt}
           initialLikes={p.likes}
           commentCount={p.comments}
-          isSaved={p.isSaved}
-          onToggleSave={(next) => toggleSave(p.postId, next)}
+          // week0: 저장 기능 제거 → isSaved/onToggleSave 전달 X
         />
       ))}
     </div>

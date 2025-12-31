@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import ProfileHeader from "../Profile/ProfileHeader";
 import ProfileTab from "../Profile/ProfileTab";
 import ProfilePosts from "../Profile/ProfilePosts";
-import SavedMinimal from "../Profile/SavedMinimal"; // 저장 목록 최소 표시용
 import "../../styles/ProfilePage.css";
 
 function ProfilePage() {
@@ -22,7 +21,6 @@ function ProfilePage() {
 
         <div className="profile-tab-panel" style={{ marginTop: 16 }}>
           {tab === "posts" && <ProfilePosts />}
-          {tab === "saved" && <SavedMinimal />}
           {tab === "likes" && <div>Likes 탭 콘텐츠</div>}
         </div>
       </div>

@@ -1,45 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { AiFillHome } from "react-icons/ai";
 import { BiLogOut } from "react-icons/bi";
-import {
-  CreatePostLogo,
-  InstagramLogo,
-  NotificationsLogo,
-  SearchLogo,
-} from "../assests/logos";
+import { CreatePostLogo, NotificationsLogo, SearchLogo } from "../assests/logos";
 import "../styles/SideBar.css";
 
 function SideBar() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [hasToken, setHasToken] = useState(false);
-
-  // 로그아웃 모달
-  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
-
   // 잠김 항목 모달
   const [isLockedModalOpen, setIsLockedModalOpen] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setHasToken(!!token);
-  }, [location]);
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    setHasToken(false);
-    setIsLogoutModalOpen(true);
-  };
-
-  const handleLogoutModalClose = () => {
-    setIsLogoutModalOpen(false);
-    navigate("/");
-  };
-
-  const handleLogin = () => {
-    navigate("/auth");
-  };
 
   const handleLockedClick = (e) => {
     e.preventDefault();
@@ -56,13 +24,7 @@ function SideBar() {
     { icon: <NotificationsLogo />, text: "Notifications", locked: true },
     { icon: <CreatePostLogo />, text: "Create", locked: true },
     {
-      icon: (
-        <img
-          src="/profilepic.png"
-          alt="profile"
-          className="sidebar-avatar"
-        />
-      ),
+      icon: <img src="/profilepic.png" alt="profile" className="sidebar-avatar" />,
       text: "Profile",
       link: "/Frontend",
     },
@@ -91,9 +53,7 @@ function SideBar() {
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      setIsLockedModalOpen(true);
-                    }
+                    if (e.key === "Enter" || e.key === " ") setIsLockedModalOpen(true);
                   }}
                 >
                   {item.icon}
@@ -103,12 +63,7 @@ function SideBar() {
             }
 
             return (
-              <Link
-                key={index}
-                to={item.link || "#"}
-                className="sidebar-item"
-                title={item.text}
-              >
+              <Link key={index} to={item.link || "#"} className="sidebar-item" title={item.text}>
                 {item.icon}
                 <span className="sidebar-text">{item.text}</span>
               </Link>
@@ -116,36 +71,21 @@ function SideBar() {
           })}
         </div>
 
-        {/* 로그인/로그아웃 버튼 */}
+        {/* week0: 로그인 기능 잠김 처리 */}
         <div
           className="sidebar-item sidebar-auth"
-          onClick={hasToken ? handleLogout : handleLogin}
-          title={hasToken ? "Log Out" : "Log In"}
+          onClick={handleLockedClick}
+          title="Log In"
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              hasToken ? handleLogout() : handleLogin();
-            }
+            if (e.key === "Enter" || e.key === " ") setIsLockedModalOpen(true);
           }}
         >
           <BiLogOut size={25} />
-          <span className="sidebar-text">{hasToken ? "Log Out" : "Log In"}</span>
+          <span className="sidebar-text">Log In</span>
         </div>
       </div>
-
-      {/* 로그아웃 모달 */}
-      {isLogoutModalOpen && (
-        <div className="modal-backdrop" onClick={handleLogoutModalClose}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h2 className="modal-header">로그아웃</h2>
-            <p className="modal-body">로그아웃 되었습니다.</p>
-            <button className="modal-btn" onClick={handleLogoutModalClose}>
-              확인
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* 잠김 항목 모달 */}
       {isLockedModalOpen && (
