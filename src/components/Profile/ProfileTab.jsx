@@ -1,6 +1,5 @@
-// src/components/Profile/ProfileTab.jsx
 import React from "react";
-import { BsGrid3X3, BsBookmark, BsSuitHeart } from "react-icons/bs";
+import { BsGrid3X3, BsSuitHeart } from "react-icons/bs";
 import "../../styles/ProfileTab.css";
 
 function ProfileTab({ current = "posts", onChange }) {
@@ -8,6 +7,7 @@ function ProfileTab({ current = "posts", onChange }) {
     <button
       className={`tab-item ${current === id ? "active" : ""}`}
       onClick={() => onChange?.(id)}
+      type="button"
     >
       <span className="tab-icon">{icon}</span>
       <span className="tab-text">{text}</span>
@@ -17,7 +17,7 @@ function ProfileTab({ current = "posts", onChange }) {
   return (
     <div className="profile-tab">
       <Tab id="posts" icon={<BsGrid3X3 />} text="Posts" />
-      <Tab id="saved" icon={<BsBookmark />} text="Saved" />
+      {/* Saved 탭 제거 */}
       <Tab id="likes" icon={<BsSuitHeart />} text="Likes" />
     </div>
   );
